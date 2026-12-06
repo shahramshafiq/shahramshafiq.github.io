@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shahram File</title>
+<meta name="description" content="Shahram Shafiq, AI automation and agentic systems. A portfolio filed as evidence: enter the evidence room, drag the cards, follow the red string, switch on the UV lamp.">
+<meta name="theme-color" content="#241a10">
+<meta property="og:title" content="The Shahram File">
+<meta property="og:description" content="Enter the evidence room. Follow the red string.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='38' r='26' fill='%23c0392b'/><rect x='47' y='58' width='6' height='30' fill='%23555'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cork:#8a6844; --cork2:#75552f; --paper:#f3ecd9; --paper2:#e9dfc4;
+  --ink:#2b2620; --dim:#5c5344; --red:#c0392b; --manila:#e8d5a3; --manila2:#dcc688;
+  --uv:#0e0b2e; --uvink:#9db4ff; --uvglow:#7df9ff; --wall:#171310;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Special Elite',monospace; color:var(--ink);
+  background:#241a10; overflow-x:hidden; line-height:1.5;
+  transition:background .6s;
+}
+body.uv{background:#050418}
+.hand{font-family:'Caveat',cursive}
+button{font-family:inherit}
+
+/* ================================================================
+   INTRO · THE EVIDENCE ROOM DOOR  (scroll-scrubbed)
+================================================================ */
+#intro{height:300vh;position:relative;background:#0a0806}
+.stick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:
+  radial-gradient(ellipse 60% 46% at 50% 30%, rgba(255,208,130,.10), transparent 70%),
+  linear-gradient(180deg,#141110,#0a0806 70%)}
+.room3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1100px}
+.doorway{position:relative;width:min(430px,72vw,46vh);aspect-ratio:10/16;transform-style:preserve-3d;will-change:transform}
+/* concrete frame */
+.doorway .frame{position:absolute;inset:-26px -30px;background:
+  linear-gradient(135deg,#3a332c,#241f1a);
+  box-shadow:0 30px 80px rgba(0,0,0,.8), inset 0 0 24px rgba(0,0,0,.6);border-radius:4px}
+.doorway .darkness{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 45%, #17110b 0%, #050302 75%)}
+.doorway .glimpse{position:absolute;inset:14% 20%;opacity:.15;filter:blur(3px);
+  background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.54 0 0 0 0 0.41 0 0 0 0 0.26 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(135deg,var(--cork),var(--cork2))}
+/* door panels */
+.panel3{position:absolute;top:0;bottom:0;width:50%;background:
+  linear-gradient(160deg,#4d5257 0%,#33383d 55%,#24282c 100%);
+  border:1px solid #1b1e21;transform-style:preserve-3d;backface-visibility:hidden;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
+.panel3.left{left:0;transform-origin:left center;border-right:2px solid #15181a}
+.panel3.right{right:0;transform-origin:right center;border-left:2px solid #15181a}
+.panel3 .window{position:absolute;top:12%;left:22%;right:22%;height:17%;
+  background:linear-gradient(145deg,rgba(190,215,225,.16),rgba(120,150,160,.06));
+  border:5px solid #23282b;box-shadow:inset 0 0 14px rgba(0,0,0,.7);
+  background-image:repeating-linear-gradient(45deg,transparent 0 7px,rgba(0,0,0,.28) 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,rgba(0,0,0,.28) 7px 8px)}
+.panel3 .stencil{position:absolute;top:38%;width:100%;text-align:center;color:rgba(220,225,228,.5);
+  font-size:clamp(13px,2.4vw,20px);letter-spacing:5px}
+.panel3 .plate{position:absolute;bottom:26%;left:50%;transform:translateX(-50%);
+  background:#1d2023;color:#8a949b;font-size:9px;letter-spacing:2px;padding:4px 10px;border:1px solid #43494e}
+.panel3 .handle{position:absolute;top:49%;width:9px;height:15%;background:linear-gradient(90deg,#6b7278,#3c4247);border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.panel3.left .handle{right:6%}
+.panel3.right .handle{left:6%}
+.panel3 .rivets{position:absolute;inset:3%;border:1px dashed rgba(140,150,158,.18)}
+/* signage */
+.doorsign{position:absolute;top:-72px;left:50%;transform:translateX(-50%);
+  background:#1d2023;border:2px solid #43494e;color:#c9d2d8;font-size:clamp(10px,1.6vw,13px);
+  letter-spacing:4px;padding:8px 22px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.doorsign b{color:#e8b46a}
+/* police tape */
+.tapeline{position:absolute;left:-14vw;right:-14vw;height:44px;display:flex;align-items:center;overflow:hidden;
+  background:repeating-linear-gradient(45deg,#e7c500 0 34px,#141110 34px 68px);
+  box-shadow:0 6px 18px rgba(0,0,0,.55);will-change:transform;z-index:5}
+.tapeline .words{white-space:nowrap;font-size:15px;letter-spacing:6px;color:#141110;font-weight:bold;
+  background:#e7c500;padding:3px 0;width:100%;text-align:center}
+.tape1{top:34%;transform:rotate(-7deg)}
+.tape2{top:56%;transform:rotate(6deg)}
+/* intro copy */
+.intro-copy{position:absolute;left:0;right:0;top:7vh;text-align:center;color:#cfc4b2;z-index:6}
+.intro-copy .k{font-size:11px;letter-spacing:5px;color:#e8b46a}
+.intro-copy h1{font-size:clamp(24px,4.6vw,44px);letter-spacing:5px;margin-top:10px;text-transform:uppercase;
+  text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.intro-copy .sub{font-family:'Caveat',cursive;font-size:clamp(18px,2.6vw,24px);color:#b9a98d;margin-top:8px}
+.scroll-cue{position:absolute;bottom:5vh;left:0;right:0;text-align:center;color:#8d7c60;font-size:11px;letter-spacing:4px;z-index:6}
+.scroll-cue::after{content:'▼';display:block;margin-top:8px;animation:bob 1.6s ease infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+#skipintro{position:absolute;right:18px;bottom:18px;z-index:7;background:transparent;border:1px solid #554834;
+  color:#b9a98d;font-size:10px;letter-spacing:3px;padding:8px 14px;cursor:pointer;transition:all .25s}
+#skipintro:hover{border-color:#e8b46a;color:#e8b46a}
+/* dust motes in the doorway light */
+.mote{position:absolute;border-radius:50%;background:rgba(255,220,160,.5);filter:blur(1px);animation:float linear infinite}
+@keyframes float{from{transform:translateY(12vh)}to{transform:translateY(-14vh)}}
+
+/* ================================================================
+   CASE HEADER
+================================================================ */
+#casefile{position:relative;z-index:2;margin-top:-100vh;background:#241a10;transition:background .6s;
+  box-shadow:0 -40px 80px rgba(0,0,0,.55)}
+body.uv #casefile{background:#050418}
+.case-head{max-width:1380px;margin:26px auto 18px;padding:0 14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:var(--paper)}
+.case-head .badge{flex-shrink:0}
+.case-head .stack .no{color:#e8b46a;font-size:12px;letter-spacing:3px;display:block}
+.case-head h1{
+  font-size:clamp(22px,3.6vw,36px);letter-spacing:4px;text-transform:uppercase;position:relative;
+  text-shadow:calc(var(--cx,0)*4px) calc(var(--cy,0)*3px) 0 rgba(192,57,43,.55), calc(var(--cx,0)*-4px) calc(var(--cy,0)*-3px) 0 rgba(93,173,226,.45);
+}
+body.uv .case-head h1{color:var(--uvglow);text-shadow:0 0 18px rgba(125,249,255,.6)}
+.case-head .hint2{margin-left:auto;font-family:'Caveat',cursive;font-size:20px;color:#e8b46a;transform:rotate(-1deg);max-width:340px;text-align:right}
+body.uv .case-head .hint2{color:var(--uvink)}
+.controls{display:flex;gap:10px;margin-left:12px}
+.controls button{
+  background:transparent;border:2px solid #6b5433;color:#e8b46a;font-size:11px;letter-spacing:2px;
+  padding:8px 14px;cursor:pointer;transition:all .25s;text-transform:uppercase;
+}
+.controls button:hover{border-color:#e8b46a;box-shadow:0 0 18px rgba(232,180,106,.25)}
+.controls button.on{background:#e8b46a;color:#241a10;border-color:#e8b46a}
+.controls button:focus-visible{outline:2px solid #e8b46a;outline-offset:3px}
+body.uv .controls button{border-color:#3a3f8f;color:var(--uvglow)}
+body.uv .controls button.on{background:var(--uvglow);color:#050418;border-color:var(--uvglow);box-shadow:0 0 24px rgba(125,249,255,.5)}
+.badge svg{width:52px;height:52px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.badge .unit{font-size:8px;letter-spacing:1.5px;color:#a68955;display:block;text-align:center;margin-top:3px}
+body.uv .badge .unit{color:var(--uvink)}
+
+/* ================================================================
+   THE BOARD
+================================================================ */
+.tilt-wrap{perspective:1700px;max-width:1420px;margin:0 auto;padding:0 14px 30px}
+.board-frame{
+  position:relative;border:22px solid #3d2a17;border-radius:6px;
+  box-shadow:0 30px 90px rgba(0,0,0,.7), inset 0 0 40px rgba(0,0,0,.5);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,225,170,.16), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.54 0 0 0 0 0.41 0 0 0 0 0.26 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg,var(--cork),var(--cork2));
+  transform-style:preserve-3d;
+  transform:rotateX(calc(var(--ty,0)*1deg)) rotateY(calc(var(--tx,0)*1deg));
+  transition:background .6s;
+  will-change:transform;
+}
+body.uv .board-frame{
+  border-color:#161233;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(90,110,255,.14), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0 0.22 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg,#1a1745,#0e0b2e);
+}
+#board{position:relative;width:100%;height:3513px;overflow:hidden;transform-style:preserve-3d}
+#light{position:absolute;inset:0;pointer-events:none;z-index:30;
+  background:radial-gradient(460px circle at var(--lx,50%) var(--ly,20%),rgba(255,214,150,.15),rgba(0,0,0,.4) 78%)}
+body.uv #light{background:radial-gradient(430px circle at var(--lx,50%) var(--ly,20%),rgba(125,249,255,.12),rgba(2,2,14,.6) 78%)}
+#strings{position:absolute;inset:0;z-index:6;pointer-events:none}
+#strings path{stroke:var(--red);stroke-width:2.4;fill:none;opacity:.82;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));transition:stroke .4s,opacity .3s,stroke-width .2s}
+#strings path.dash{stroke-dasharray:7 5;opacity:.55}
+#strings path.lit{stroke:#ff6a52;opacity:1;stroke-width:3.4}
+body.uv #strings path{stroke:#5560ff;opacity:.65}
+body.uv #strings path.lit{stroke:var(--uvglow);opacity:1}
+#strings circle.knot{fill:#7c1f14;opacity:.9}
+body.uv #strings circle.knot{fill:#3a3f8f}
+
+/* zone labels: stenciled strips */
+.zonelabel{position:absolute;z-index:8;left:50%;transform:translateX(-50%) rotate(-.6deg);
+  background:#3b301f;color:#e8c88f;border:1px solid #57462b;
+  font-size:12px;letter-spacing:5px;padding:9px 26px;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.zonelabel b{color:#ff8a75}
+body.uv .zonelabel{background:#12103a;color:var(--uvink);border-color:#2c2a6e}
+.hypno{position:absolute;width:70px;height:70px;border-radius:50%;z-index:9;cursor:pointer;border:5px solid #2b2620;
+  background:repeating-conic-gradient(#2b2620 0 14deg, #f3ecd9 14deg 28deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.5);animation:spin 14s linear infinite}
+.hypno::after{content:'';position:absolute;inset:24px;border-radius:50%;background:var(--red)}
+.hypno:focus-visible{outline:3px solid #e8b46a;outline-offset:3px}
+body.uv .hypno{animation-duration:3.5s;background:repeating-conic-gradient(#050418 0 14deg, var(--uvglow) 14deg 28deg);border-color:var(--uvglow)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hypno-tag{position:absolute;font-family:'Caveat',cursive;font-size:16px;color:#f3ecd9;transform:rotate(-5deg);z-index:9;text-shadow:0 2px 4px rgba(0,0,0,.6);pointer-events:none}
+body.uv .hypno-tag{color:var(--uvglow)}
+
+/* ================= pinned items ================= */
+.item{
+  position:absolute;z-index:10;width:272px;background:var(--paper);
+  padding:38px 20px 18px;cursor:grab;user-select:none;
+  box-shadow:0 12px 26px rgba(0,0,0,.5);
+  transition:box-shadow .25s,filter .5s;
+  transform:rotate(var(--rot,0deg)) translateZ(var(--z,22px));
+}
+.item:active{cursor:grabbing}
+.item:hover{box-shadow:0 22px 48px rgba(0,0,0,.65);z-index:20}
+.item:focus-visible{outline:3px solid #ffd27a;outline-offset:4px;z-index:20}
+body.uv .item{filter:brightness(.72) saturate(.6)}
+.item::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ff8577,var(--red) 55%,#7c1f14);
+  box-shadow:0 4px 6px rgba(0,0,0,.55);z-index:3}
+.item::after{content:'';position:absolute;top:26px;left:50%;width:2px;height:9px;background:rgba(0,0,0,.3);transform:translateX(-50%)}
+.item .tag{position:absolute;top:9px;left:14px;font-size:10px;letter-spacing:2px;color:var(--red)}
+.item h3{font-size:16.5px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.item p{font-size:12.5px;color:var(--dim)}
+.item .hint{margin-top:9px;font-size:18px;color:var(--red);transform:rotate(-2deg)}
+.item.manila{background:linear-gradient(160deg,var(--manila),var(--manila2))}
+.item.manila .tab{position:absolute;top:-13px;left:22px;background:var(--manila);padding:2px 16px;font-size:10px;letter-spacing:2px;border-radius:4px 4px 0 0;box-shadow:0 -3px 6px rgba(0,0,0,.15)}
+.item.manila .tag{display:none}
+.item .stamp{position:absolute;right:10px;bottom:10px;border:2px solid var(--red);color:var(--red);font-size:10px;letter-spacing:2px;padding:2px 7px;transform:rotate(-8deg);opacity:.85}
+.item.polaroid{background:#fdfdf8;padding:14px 14px 10px;width:238px}
+.item.polaroid .photo{background:#242220;height:188px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.item.polaroid .photo .pwrap{width:152px;height:152px;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.item.polaroid .photo img{width:118%;height:118%;object-fit:cover;margin:-9%;display:block;
+  filter:sepia(.42) contrast(1.04) brightness(.97);
+  animation:develop 2.6s ease both}
+@keyframes develop{from{filter:sepia(1) contrast(.4) brightness(.12)}to{filter:sepia(.42) contrast(1.04) brightness(.97)}}
+.item.polaroid .cap{text-align:center;margin-top:9px;font-size:20px}
+.note{width:200px;background:#fff9a8;padding:30px 16px 14px;font-family:'Caveat',cursive;font-size:19px;line-height:1.3;color:#463c14}
+.note::before{background:radial-gradient(circle at 34% 30%,#9ecbff,#2563eb 55%,#123c8a)}
+.item.index{width:238px;background:repeating-linear-gradient(180deg,#fbf7ea 0 26px,#f3d9d3 26px 27px);padding:32px 16px 14px}
+.item.index h3{border-bottom-color:var(--red);font-size:14.5px}
+.item.index p{font-size:11.5px}
+.item.tipline{background:#f3ecd9;border:3px solid var(--red);width:310px;text-align:center;padding-top:42px}
+.item.tipline h3{border-bottom:none;color:var(--red);font-size:19px}
+.item.tipline .phone{font-size:13px;letter-spacing:1px;margin-top:4px}
+.secret{opacity:0;transition:opacity .8s;color:#8fe8ff !important;font-family:'Caveat',cursive;text-shadow:0 0 6px rgba(3,3,20,.9), 0 0 14px rgba(125,249,255,.9);pointer-events:none}
+body.uv .secret{opacity:1}
+.item .secret{position:absolute;font-size:21px;transform:rotate(-6deg);z-index:4}
+.tape{position:absolute;background:rgba(240,225,180,.85);border-left:1px dashed rgba(0,0,0,.2);border-right:1px dashed rgba(0,0,0,.2);
+  padding:3px 12px;font-size:9px;letter-spacing:3px;color:#6b5433;transform:rotate(-2deg);z-index:8;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden}
+
+.dropin{animation:dropin .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes dropin{from{opacity:0;transform:rotate(var(--rot,0deg)) translateZ(var(--z,22px)) translateY(-46px) scale(1.08)}to{opacity:1;transform:rotate(var(--rot,0deg)) translateZ(var(--z,22px)) translateY(0) scale(1)}}
+.prehide{opacity:0}
+
+/* ================= dossier modal ================= */
+#dossier{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(12,8,4,.8);backdrop-filter:blur(3px);padding:18px}
+#dossier.open{display:flex}
+body.uv #dossier{background:rgba(3,2,16,.85)}
+.folder{position:relative;width:min(700px,94vw);max-height:88vh;max-height:88dvh;overflow-y:auto;background:linear-gradient(160deg,var(--manila),var(--manila2));padding:46px 40px 34px;box-shadow:0 40px 100px rgba(0,0,0,.8);animation:folderIn .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes folderIn{from{transform:translateY(40px) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}
+.folder .ftab{position:absolute;top:0;left:36px;transform:translateY(-100%);background:var(--manila);padding:6px 26px;font-size:11px;letter-spacing:3px;border-radius:6px 6px 0 0}
+.folder h2{font-size:24px;letter-spacing:2px;text-transform:uppercase;border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:6px}
+.folder .sub{font-family:'Caveat',cursive;font-size:22px;color:var(--red);margin-bottom:14px}
+.folder .meta{font-size:11px;letter-spacing:1.5px;color:var(--dim);margin-bottom:14px}
+.folder ul{list-style:none;margin:8px 0 14px}
+.folder li{font-size:14px;padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed rgba(43,38,32,.25)}
+.folder li::before{content:'☒';position:absolute;left:2px;color:var(--red)}
+.folder a{color:var(--red);font-weight:bold;text-decoration:underline}
+.folder .links{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.folder .links a{display:inline-block;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:2px;padding:9px 16px;transition:all .2s}
+.folder .links a:hover{background:var(--ink);color:var(--manila)}
+.folder .links a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.folder .close{position:absolute;top:14px;right:16px;background:none;border:2px solid var(--ink);font-size:12px;letter-spacing:2px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.folder .close:hover{background:var(--ink);color:var(--manila)}
+.folder .close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.folder .verdict{border:3px solid var(--red);color:var(--red);display:inline-block;padding:5px 14px;font-size:13px;letter-spacing:3px;transform:rotate(-4deg);margin-top:10px}
+.tipform{display:grid;gap:12px;margin-top:16px;text-align:left}
+.tipform label{font-size:10px;letter-spacing:2px;color:var(--dim)}
+.tipform input,.tipform textarea{
+  width:100%;background:rgba(255,255,255,.55);border:none;border-bottom:2px solid var(--ink);
+  font-family:'Special Elite',monospace;font-size:15px;color:var(--ink);padding:9px 10px;resize:vertical;
+}
+.tipform input:focus-visible,.tipform textarea:focus-visible{outline:2px solid var(--red);outline-offset:1px;background:rgba(255,255,255,.85)}
+.tipform button{
+  justify-self:start;background:var(--red);color:#fff;border:none;font-size:13px;letter-spacing:3px;
+  padding:13px 30px;cursor:pointer;transition:all .25s;text-transform:uppercase;
+}
+.tipform button:hover{background:#96281c;box-shadow:0 8px 22px rgba(192,57,43,.4)}
+.tipform button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tipform button:disabled{opacity:.55;cursor:wait}
+.form-result{display:none;margin-top:14px;font-size:14px}
+.form-result.ok{display:block;color:#1e6b34}
+.form-result.err{display:block;color:var(--red)}
+.received{border:3px solid #1e6b34;color:#1e6b34;display:inline-block;padding:6px 16px;font-size:14px;letter-spacing:3px;transform:rotate(-5deg)}
+
+/* ================= in-page PDF viewer (resume / completion letter) ================= */
+#pdfview{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:rgba(8,6,4,.95);backdrop-filter:blur(4px)}
+#pdfview.open{display:flex}
+body.uv #pdfview{background:rgba(2,2,14,.96)}
+.pdfview-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#1d2023;border-bottom:2px solid #43494e;flex-shrink:0}
+.pdfview-bar button{background:transparent;border:2px solid #6b5433;color:#e8b46a;font-size:12px;letter-spacing:2px;
+  padding:9px 16px;cursor:pointer;transition:all .2s;text-transform:uppercase;flex-shrink:0}
+.pdfview-bar button:hover{border-color:#e8b46a;box-shadow:0 0 14px rgba(232,180,106,.3)}
+.pdfview-bar button:focus-visible{outline:2px solid #e8b46a;outline-offset:2px}
+.pdfview-bar .pdftitle{color:#e8d5a3;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.uv .pdfview-bar{background:#12103a;border-color:#2c2a6e}
+body.uv .pdfview-bar button{border-color:#3a3f8f;color:var(--uvglow)}
+body.uv .pdfview-bar .pdftitle{color:var(--uvink)}
+.pdfview-frame{flex:1;border:none;width:100%;background:#5c5344}
+@media (max-width:1080px){
+  .pdfview-bar .pdftitle{font-size:11px}
+}
+
+/* ================================================================
+   OUTRO · CASE CLOSED  (scroll-scrubbed, cinematic)
+================================================================ */
+#outro{height:300vh;position:relative;background:#080604}
+.ostick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
+  background:linear-gradient(180deg,#0d0a07,#080604 75%)}
+.ostick::after{ /* film grain */
+  content:'';position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ostick.shake{animation:oshake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes oshake{
+  10%{transform:translate(-7px,4px)}20%{transform:translate(6px,-3px)}
+  35%{transform:translate(-4px,2px)}50%{transform:translate(3px,-2px)}
+  65%{transform:translate(-2px,1px)}80%{transform:translate(1px,0)}100%{transform:none}}
+/* swinging interrogation lamp */
+.olamp{position:absolute;top:0;left:50%;z-index:2;transform-origin:top center;
+  animation:sway 5.6s ease-in-out infinite alternate;will-change:transform}
+.olamp .cord{width:3px;height:15vh;background:#191410;margin:0 auto}
+.olamp .shade{width:118px;height:52px;margin:0 auto;position:relative;
+  background:linear-gradient(#332a23,#14100d);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.olamp .bulb{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle,#ffe9bd,#e8b46a 70%);box-shadow:0 0 26px 10px rgba(255,214,150,.5)}
+.olamp .beam{width:74vmin;height:74vmin;margin:-6px auto 0;
+  background:radial-gradient(ellipse at top,rgba(255,214,150,.17),transparent 62%);
+  clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes sway{from{transform:translateX(-50%) rotate(-3.2deg)}to{transform:translateX(-50%) rotate(3.2deg)}}
+.bars{position:absolute;inset:-2% 0;transform:translateY(-103%);will-change:transform;z-index:3;
+  background:
+    linear-gradient(180deg, transparent 0 12vh, rgba(58,62,66,.9) 12vh calc(12vh + 12px), transparent calc(12vh + 12px) 78vh, rgba(58,62,66,.9) 78vh calc(78vh + 12px), transparent calc(78vh + 12px)),
+    repeating-linear-gradient(90deg, transparent 0 60px, #3c4147 60px 68px, #23272b 68px 74px, #14171a 74px 78px, transparent 78px 138px);
+  filter:drop-shadow(6px 0 10px rgba(0,0,0,.6))}
+/* dust puff when the bars land */
+.dust{position:absolute;left:0;right:0;bottom:0;height:22vh;z-index:3;opacity:0;pointer-events:none}
+.dust i{position:absolute;bottom:0;border-radius:50%;background:rgba(190,170,140,.5);filter:blur(4px)}
+/* stamp + shockwave + ink splatter */
+.shock{position:absolute;top:36%;left:50%;z-index:4;width:min(560px,80vw);aspect-ratio:1.6;
+  transform:translate(-50%,-50%) scale(.4);opacity:0;border:3px solid rgba(214,69,51,.8);border-radius:50%;pointer-events:none}
+.splat{position:absolute;top:36%;left:50%;z-index:4;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.splat i{position:absolute;border-radius:50%;background:#d64533}
+.stamp2{position:absolute;top:36%;left:50%;z-index:5;opacity:0;
+  transform:translate(-50%,-50%) rotate(0deg) scale(6);
+  font-size:clamp(34px,8.4vw,92px);letter-spacing:10px;color:#d64533;text-align:center;line-height:1.02;
+  border:6px solid #d64533;padding:14px clamp(18px,4vw,44px);white-space:nowrap;
+  text-shadow:0 0 34px rgba(214,69,51,.35);box-shadow:inset 0 0 34px rgba(214,69,51,.14), 0 0 60px rgba(0,0,0,.5);
+  will-change:transform,opacity}
+.vline{position:absolute;left:0;right:0;top:55.5%;z-index:5;text-align:center;
+  font-size:clamp(15px,2.4vw,22px);letter-spacing:5px;color:#e8d5a3;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.vline .vcursor{display:inline-block;width:10px;height:1em;background:#e8d5a3;vertical-align:-2px;margin-left:3px;animation:blinkv .9s steps(1) infinite}
+@keyframes blinkv{50%{opacity:0}}
+.osign{position:absolute;left:0;right:0;top:63%;z-index:5;text-align:center;color:#cfc4b2;opacity:0;transform:translateY(30px);padding:0 20px}
+.osign .big{font-family:'Caveat',cursive;font-size:clamp(24px,3.6vw,36px);color:#e8b46a}
+.osign .small{font-size:11.5px;letter-spacing:3px;color:#8d7c60;margin-top:10px;text-transform:uppercase}
+.obtns{display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.obtns button{background:transparent;border:2px solid #6b5433;color:#e8b46a;font-size:11px;letter-spacing:2px;padding:11px 20px;cursor:pointer;transition:all .25s;text-transform:uppercase}
+.obtns button:hover{border-color:#e8b46a;box-shadow:0 0 18px rgba(232,180,106,.25)}
+.obtns button:focus-visible{outline:2px solid #e8b46a;outline-offset:3px}
+
+footer{max-width:1380px;margin:0 auto;padding:8px 14px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a68955;font-size:10.5px;letter-spacing:2px}
+footer a{color:#e8b46a;text-decoration:none;border-bottom:1px dashed #6b5433;padding:8px 2px;display:inline-block}
+footer a:hover{color:#fff}
+body.uv footer{color:#4d54a8}body.uv footer a{color:var(--uvink)}
+
+/* ================= desktop-only behaviors ================= */
+@media (min-width:1081px){
+  .item{touch-action:none}
+}
+/* ================= mobile / tablet flow ================= */
+@media (max-width:1080px){
+  #board{height:auto;padding:24px 12px 30px;display:flex;flex-direction:column;gap:26px;align-items:center}
+  .item{position:static !important;transform:rotate(var(--rot,0deg)) !important;width:min(320px,90%);cursor:pointer}
+  .item.tipline,.item.polaroid,.item.index{width:min(320px,90%)}
+  #strings,#light,.hypno,.hypno-tag,.tape{display:none}
+  .zonelabel{position:static;transform:rotate(-.6deg);order:0;margin:6px 0 -6px;
+    white-space:normal;text-align:center;max-width:94%;letter-spacing:2px;font-size:11px;line-height:1.5}
+  .doorsign{white-space:normal;text-align:center;max-width:88vw;line-height:1.6}
+  .item{overflow-wrap:break-word}
+  .board-frame{border-width:12px;transform:none !important}
+  .case-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .case-head .stack{min-width:0;max-width:100%}
+  .case-head .stack .no{font-size:10px;letter-spacing:2px}
+  .case-head h1{font-size:clamp(20px,6.4vw,26px);letter-spacing:2px;overflow-wrap:anywhere}
+  .controls{margin-left:0}
+  .case-head .hint2{text-align:left;margin-left:0;max-width:none}
+  #intro{height:220vh}
+  #outro{height:240vh}
+  .tipform input,.tipform textarea{font-size:16px}
+  .olamp .beam{width:100vmin;height:100vmin}
+}
+@media (prefers-reduced-motion:reduce){
+  #outro{height:100vh}
+  .bars{transform:translateY(0) !important}
+  .stamp2{opacity:1 !important;transform:translate(-50%,-50%) rotate(-12deg) scale(1) !important}
+  .osign{opacity:1 !important;transform:none !important}
+  .olamp{animation:none}
+  .vline .vcursor{animation:none}
+  .ostick.shake{animation:none}
+  .folder,.dropin{animation:none !important}
+  .prehide{opacity:1}
+  .item.polaroid .photo img{animation:none}
+  .hypno{animation:none}
+  .board-frame{transform:none !important}
+  .scroll-cue::after{animation:none}
+  #intro{height:100vh}
+  #casefile{margin-top:0}
+  .mote{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO: THE EVIDENCE ROOM ============ -->
+<section id="intro" aria-label="Intro: the evidence room door">
+  <div class="stick">
+    <div class="intro-copy" id="introCopy">
+      <div class="k">METRO DIV. · IMPOSSIBLE CASES UNIT · CLEARANCE GRANTED</div>
+      <h1>You've been assigned the case.</h1>
+      <div class="sub">everything they have on Shahram Shafiq is pinned to one board, downstairs.</div>
+    </div>
+    <div class="room3d">
+      <div class="doorway" id="doorway">
+        <div class="frame"></div>
+        <div class="darkness"></div>
+        <div class="glimpse" id="glimpse"></div>
+        <div class="doorsign">EVIDENCE ROOM <b>B-2</b> · AUTHORIZED PERSONNEL ONLY</div>
+        <div class="panel3 left" id="doorL">
+          <div class="rivets"></div><div class="window"></div>
+          <div class="stencil">EVID-</div>
+          <div class="plate">B2-L</div><div class="handle"></div>
+        </div>
+        <div class="panel3 right" id="doorR">
+          <div class="rivets"></div><div class="window"></div>
+          <div class="stencil">-ENCE</div>
+          <div class="plate">B2-R</div><div class="handle"></div>
+        </div>
+      </div>
+      <div class="tapeline tape1" id="tapeA"><div class="words">CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS · CRIME SCENE · DO NOT CROSS</div></div>
+      <div class="tapeline tape2" id="tapeB"><div class="words">POLICE LINE · DO NOT CROSS · POLICE LINE · DO NOT CROSS · POLICE LINE · DO NOT CROSS</div></div>
+    </div>
+    <div class="scroll-cue" id="scrollCue">SCROLL TO BREAK THE SEAL</div>
+    <button id="skipintro">SKIP INTRO ↓</button>
+  </div>
+</section>
+
+<!-- ============ CASE HEADER ============ -->
+<div id="casefile">
+<header class="case-head">
+  <span class="badge" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <path d="M50 8 L91 82 L77 82 L50 33 L36 58 L29 45 Z" fill="#e8b46a"/>
+      <path d="M91 82 L9 82 L16 69 L68 69 L54 44 L61 32 Z" fill="#c0392b"/>
+      <path d="M9 82 L50 8 L57 21 L30 69 L58 69 L51 82 Z" fill="#8a6844"/>
+    </svg>
+    <span class="unit">IMPOSSIBLE CASES UNIT</span>
+  </span>
+  <div class="stack">
+    <span class="no">OPERATION: SHIP IT · EYES ONLY</span>
+    <h1 id="chroma">The Shahram File</h1>
+  </div>
+  <div class="controls">
+    <button id="uvbtn" aria-pressed="false">UV LAMP: OFF</button>
+  </div>
+  <span class="hint2" id="headhint">drag the evidence. open the folders. follow the red string.</span>
+</header>
+
+<div class="tilt-wrap">
+  <div class="board-frame" id="frame">
+    <div id="board">
+      <svg id="strings" aria-hidden="true"></svg>
+      <div id="light" aria-hidden="true"></div>
+      <div class="hypno" id="hypno" role="button" tabindex="0" aria-label="Hidden switch: toggle the UV lamp"></div>
+      <span class="hypno-tag" id="hypnotag">don't stare.</span>
+      <!-- items injected -->
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>CASE ASSEMBLED JUL 2026 · NO STRING WAS HARMED</span>
+  <span>
+    <a href="mailto:shahramshafiqgoraya4363@gmail.com">EMAIL</a> ·
+    <a href="https://github.com/shahramshafiq" target="_blank" rel="noopener">GITHUB</a> ·
+    <a href="https://www.linkedin.com/in/shahramshafiq/" target="_blank" rel="noopener">LINKEDIN</a>
+  </span>
+</footer>
+</div>
+
+<!-- ============ OUTRO: CASE CLOSED ============ -->
+<section id="outro" aria-label="Outro: case closed">
+  <div class="ostick" id="ostick">
+    <div class="olamp" aria-hidden="true"><div class="cord"></div><div class="shade"><div class="bulb"></div></div><div class="beam"></div></div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="dust" id="dust" aria-hidden="true"></div>
+    <div class="shock" id="shock" aria-hidden="true"></div>
+    <div class="splat" id="splat" aria-hidden="true"></div>
+    <div class="stamp2" id="stamp2">CASE<br>CLOSED</div>
+    <p class="vline" id="vline" aria-label="Verdict: hire him"><span id="vtext"></span><span class="vcursor" aria-hidden="true"></span></p>
+    <div class="osign" id="osign">
+      <p class="big">you read the whole file, detective. the department notices things like that.</p>
+      <p class="small">the evidence stays pinned &middot; the tip line stays open &middot; the subject remains at large (and hireable)</p>
+      <div class="obtns">
+        <button id="reopen">REOPEN THE CASE ↑</button>
+        <button id="lasttip">FILE A TIP ▸</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- dossier -->
+<div id="dossier" role="dialog" aria-modal="true" aria-label="Case file">
+  <div class="folder">
+    <span class="ftab">CONFIDENTIAL</span>
+    <button class="close" id="dclose">CLOSE ✕</button>
+    <div id="dbody"></div>
+  </div>
+</div>
+
+<!-- in-page document viewer: resume, completion letter, etc. -->
+<div id="pdfview" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="pdfview-bar">
+    <button id="pdfback">&larr; BACK</button>
+    <span class="pdftitle" id="pdftitle"></span>
+  </div>
+  <iframe class="pdfview-frame" id="pdfframe" title="Document viewer"></iframe>
+</div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const board=document.getElementById('board');
+const svg=document.getElementById('strings');
+const GH="https://github.com/shahramshafiq/";
+
+/* ================= data ================= */
+const ZONES=[
+ {y:16.44,after:'uvnote',label:'SECTION A · <b>FIELD REPORTS</b> · THE EXPERIENCE'},
+ {y:46.03,after:'arrazzaq',label:'SECTION B · <b>EXHIBITS</b> · THE PROJECTS'},
+ {y:81.13,after:'pkrusd',label:'SECTION C · <b>RECORDS &amp; INSTRUMENTS</b>'}
+];
+const items=[
+ /* ---- zone 0: subject ---- */
+ {id:'suspect',kind:'polaroid',x:41,y:0.76,rot:-3,z:60,cap:'the subject.',
+  secret:{txt:'hire him.',top:'44%',left:'16%'},
+  dossier:{tab:'SUBJECT PROFILE',title:'Shahram Shafiq',sub:'"builds intelligent systems that solve real problems"',
+   meta:'LAST SEEN: ISLAMABAD, PK · STUDENT: FAST NUCES, BS COMPUTER SCIENCE (CGPA 3.66, 2024-2028)',
+   facts:['Summer 2026: completed two industry internships in the same summer','AI Automation Intern at Octathorn Pvt. Ltd., Rawalpindi','AI 3D Reconstruction Intern at PreserveMy.World × TechRealm, Remote','Completed a Junior AI Engineer internship (Aug to Nov 2026): voice agents, RAG, MCP servers and n8n automation','STEM Trainer at Junior Coderz since Mar 2026, teaching kids aged 6 to 16','Speaks English, Urdu, Punjabi, Hindi, and beginner German'],
+   links:[{href:'https://www.linkedin.com/in/shahramshafiq/',label:'LINKEDIN ↗'},{href:'https://github.com/shahramshafiq',label:'GITHUB ↗'}],
+   verdict:'HIGHLY MOTIVATED'}},
+ {id:'motive',kind:'note',x:20,y:4.23,rot:3,z:40,noteHtml:'motive?<br>"simple &gt; clever.<br>ship it, verify it."'},
+ {id:'uvnote',kind:'note',x:65,y:4.7,rot:-2,z:40,noteHtml:'some notes here are in invisible ink.<br><b>find the UV lamp.</b>'},
+ {id:'resume',kind:'manila',x:38,y:9.87,rot:2,z:38,tag:'OFFICIAL RECORD',title:'My Resume',
+  body:'One page, no fluff. Click to pull the full case file.',
+  directPdf:'resume.pdf'},
+
+ /* ---- zone 1: experience ---- */
+ {id:'devdens',kind:'manila',x:40,y:19.07,rot:-1,z:32,tag:'FIELD REPORT A',title:'Developers Den LLC',
+  body:'Junior AI Engineer Intern, Aug to Nov 2026. Voice agents (Twilio, Gemini Live), RAG, MCP, n8n and system design.',
+  dossier:{tab:'FIELD REPORT A',title:'Developers Den LLC',sub:'Junior AI Engineer Intern, Aug to Nov 2026 · Islamabad (onsite)',
+   meta:'ASSIGNMENT COMPLETE · VOICE AGENTS · RAG · MCP · N8N · SYSTEM DESIGN',
+   facts:['Built real-time voice agents: custom Deepgram, OpenAI and ElevenLabs pipelines with Twilio phone calls, plus a Gemini Live API speech-to-speech build','Built FastAPI backends and LLM apps (OpenAI, LangChain, LangGraph) with tool calling, streaming and layered memory','Built a corrective RAG over SEC 10-K filings (11/25 to 25/25 on a hand-built eval) and a multimodal RAG over PDF text and charts (70/71, against 41/71 without figures)','Built AI agents and guardrail-secured MCP servers (NeMo Guardrails on input and output), tested against jailbreaks and prompt injection','Built an n8n workflow that classifies incoming Gmail and drafts replies with an LLM','Wrote two agentic AI system designs, weighing agents against workflows, guardrails, evaluation and cost'],
+   verdict:'CASE CLOSED · COMPLETED'}},
+ {id:'jcoderz',kind:'manila',x:13,y:27.52,rot:-1,z:30,tag:'FIELD REPORT B',title:'Junior Coderz',
+  body:'STEM Trainer, Mar 2026 to present. Python, Scratch, Tinkercad, electronics, robotics. Ages 6 to 16.',
+  dossier:{tab:'FIELD REPORT B',title:'Junior Coderz',sub:'STEM Trainer, Mar 2026 to present',
+   meta:'ONGOING ASSIGNMENT · INTERNATIONAL STUDENTS AGED 6 TO 16',
+   facts:['Teaches Python, Scratch, Tinkercad, electronics, and robotics through weekly sessions','Teaches international students, mainly in the US, Canada, and the Middle East, through online one-on-one classes','Designs lesson plans and hands-on projects adapted to each student’s pace','Sends monthly progress feedback to parents covering strengths and next goals'],
+   verdict:'ACTIVE DUTY'}},
+ {id:'octathorn',kind:'manila',x:57,y:27.52,rot:1.5,z:30,tag:'FIELD REPORT C',title:'Octathorn Internship',
+  body:'AI Automation Intern, Jun to Jul 2026. Browser automation, RPA, OCR pipelines, production code review.',
+  dossier:{tab:'FIELD REPORT C',title:'Octathorn Pvt. Ltd.',sub:'AI Automation Intern, Jun to Jul 2026 · NASTP Rawalpindi (hybrid)',
+   meta:'WITNESSES: TEAM LEAD · GITHUB PR TRAIL',
+   facts:['Built end-to-end browser automation and web scraping pipelines in Playwright with automated email reporting','Built a computer vision change-detection pipeline: MOG2 background subtraction (OpenCV) for static cameras, and a fine-tuned SNUNet-CD with Triplet Attention model on the CDD dataset (PyTorch, GPU training on Google Colab) for moving cameras','Hands-on OCR work with EasyOCR and PaddleOCR for extracting text from images and scanned documents','Developed UiPath RPA workflows, including Computer Vision automation for interfaces with no accessible UI selectors, published to Orchestrator','Shipped everything through GitHub pull requests under senior code review'],
+   links:[{href:'octathorn-completion-letter.pdf',label:'EVIDENCE: COMPLETION LETTER',pdf:true}],
+   verdict:'CASE CLOSED · SHIPPED'}},
+ {id:'pmw',kind:'manila',x:13,y:35.98,rot:-1.5,z:30,tag:'FIELD REPORT D',title:'PreserveMy.World × TechRealm',
+  body:'AI 3D Reconstruction Intern, Jun to Aug 2026. Heritage sites turned into explorable 3D worlds.',
+  dossier:{tab:'FIELD REPORT D',title:'PreserveMy.World × TechRealm',sub:'AI 3D Reconstruction Intern, Jun to Aug 2026 · Remote',
+   meta:'TRACK: AI-BASED 3D SCENE RECONSTRUCTION · TEAM SPRINT LEAD',
+   facts:['Worked on the pipeline that converts phone footage of heritage sites into explorable 3D models','Researched and compared modern photogrammetry and neural reconstruction methods, then built working reconstruction prototypes with validated 3D output','Built a supporting web app: a Flask REST API with a React dashboard rendering an animated 3D point cloud','Led a team sprint, then ran extension sprints to further refine and enhance the reconstruction quality'],
+   links:[{href:'pmw-certificate.pdf',label:'EVIDENCE: CERTIFICATE',pdf:true},{href:GH+'preservemy.world-internship',label:'GITHUB ↗'}],
+   verdict:'CASE CLOSED · EXTENDED'}},
+ {id:'arrazzaq',kind:'file',x:57,y:35.98,rot:2,z:22,tag:'FIELD REPORT E',title:'Ar Razzaq Foundation',
+  body:'Director, Digital Volunteers Team (Volunteer). 2022 to 2024. Led ~50 volunteers.',
+  dossier:{tab:'FIELD REPORT E',title:'Ar Razzaq Foundation',sub:'Director, Digital Volunteers Team (Volunteer) · 2022 to 2024',
+   meta:'EXECUTIVE BOARD MEMBER · COMMUNITY OPERATIONS',
+   facts:['Assembled and led a team of around 50 digital volunteers coordinating district-level community drives','Doubled the foundation’s social media reach through structured growth targets assigned across the team'],
+   verdict:'SERVICE RECORD CLEAN'}},
+
+ /* ---- zone 2: projects ---- */
+ {id:'voice',kind:'manila',x:6,y:48.65,rot:-2,z:34,tag:'EXHIBIT 01',title:'Voice Booking Assistant',
+  body:'A receptionist you can phone or talk to. It books Google Calendar slots. Two builds: a custom pipeline and Gemini Live.',
+  dossier:{tab:'EXHIBIT 01',title:'Voice Booking Assistant',sub:'two ways to build a receptionist that listens',
+   meta:'MO: PYTHON · FASTAPI · TWILIO · DEEPGRAM · OPENAI · ELEVENLABS · GEMINI LIVE',
+   facts:['Custom pipeline: Deepgram Flux for speech-to-text, an OpenAI model with tool calling and ElevenLabs for speech, streamed and overlapped so the first sound starts early','Twilio phone layer: incoming calls reach the same conversation code through a signed webhook and a bidirectional Media Stream, next to a browser version','Gemini Live build: one Gemini Live connection hears the caller, decides, calls the tools and speaks, with no hand-offs between services','Eight booking tools over Google Calendar (availability, booking, lookup, reschedule, cancel), with every rule kept in backend code instead of the model','Nothing changes until the code reads the exact details back and the caller says yes; input and output guardrails screen every turn','Barge-in, short filler phrases while a tool runs, and a latency stopwatch per reply; 152 and 147 automated tests in the two repos'],
+   links:[{href:GH+'twilio-voice-booking-assistant',label:'GITHUB: CUSTOM PIPELINE ↗'},{href:GH+'gemini-live-booking-assistant',label:'GITHUB: GEMINI LIVE ↗'}],
+   verdict:'BOTH BUILDS PASSING'}},
+ {id:'rag',kind:'manila',x:37,y:49.79,rot:1.5,z:33,tag:'EXHIBIT 02',title:'RAG Systems',
+  body:'Two RAG projects with measured evals: cited answers over SEC 10-K filings (11/25 to 25/25) and a multimodal one that reads charts (70/71).',
+  dossier:{tab:'EXHIBIT 02',title:'RAG Systems: Filings and Figures',sub:'measure first, then fix',
+   meta:'MO: PYTHON · FASTAPI · LANGGRAPH · PGVECTOR · OPENAI · VISION MODEL · CLIP',
+   facts:['SEC Filings RAG QA answers questions over the 10-K filings of Apple, Microsoft, Walmart and JPMorgan Chase, with a citation on every claim','Corrective RAG as a LangGraph state machine: filter by company and year, retrieve, grade the evidence, rewrite weak queries, and abstain if it still falls short','Each design choice was kept or dropped by a run against a 25-question golden set: baseline 11/25 correct, final pipeline 25/25 correct and 25/25 faithful','Tested against prompt injection planted in body text and in a table cell, and every cited chunk is checked to have been retrieved','Multimodal RAG over PDF text, charts and maps: figures are found through a vision-model description and answered from the real picture, scoring 70/71 on a 71-question golden set against 41/71 without figures','Honest limits: both evaluation sets are small, so the scores describe these documents, not general accuracy'],
+   links:[{href:GH+'sec-filings-rag-qa',label:'GITHUB: SEC FILINGS ↗'},{href:GH+'multimodal-rag-pdf',label:'GITHUB: MULTIMODAL ↗'}],
+   verdict:'MEASURED, NOT GUESSED'}},
+ {id:'labkee',kind:'manila',x:68,y:48.65,rot:-1,z:32,tag:'EXHIBIT 03',title:'Lab Kee Zubaan',
+  body:'Lab reports explained in plain English or Urdu. Rules decide every result, the AI only writes the words.',
+  dossier:{tab:'EXHIBIT 03',title:'Lab Kee Zubaan, Lab Report Explainer',sub:'the language of the lab, built in a day for the TechFusion ’26 AI Hackathon',
+   meta:'MO: PYTHON · FASTAPI · GROQ · GEMINI · WHISPER · DOCKER · 670+ TESTS',
+   facts:['Reads a lab report, marks every result normal, low, high or urgent from the lab’s own reference files, explains each test in simple words and suggests questions for the doctor','A rules engine decides every fact; the AI only writes the words, and a checker throws away any sentence with an invented number or a diagnosis','Reads PDF (text and scanned), Word, Excel, CSV, HTML, RTF and photos of printed reports, with OCR on the server so nothing goes to an outside service','Never guesses: a missing age or sex means it asks, and a test with no range stays “cannot be classified” until the patient types the range from the report','Speech to text with Groq Whisper, spoken answers with edge-tts, and a chat locked to one report, in English, Urdu and Roman Urdu (the Urdu text still needs a native-speaker review)','Patient name and record number are removed before anything reaches the AI; 670+ automated tests and Docker Compose to run it'],
+   links:[{href:GH+'lab-kee-zubaan',label:'GITHUB ↗'}],
+   verdict:'RULES DECIDE, AI WRITES'}},
+ {id:'devmate',kind:'file',x:6,y:56.48,rot:1.5,z:28,tag:'EXHIBIT 04',title:'DevMate LLM API',
+  body:'FastAPI backend for a tool-calling assistant: streaming replies, layered memory, guardrails. Plus an event-processing API.',
+  dossier:{tab:'EXHIBIT 04',title:'DevMate + Event Processing API',sub:'two FastAPI backends, built properly',
+   meta:'MO: PYTHON · FASTAPI · OPENAI · VALKEY · NEMO GUARDRAILS · SSE',
+   facts:['DevMate: an assistant API with six tools (date and time, web search, to-do list), streaming replies over Server-Sent Events and per-session token and cost tracking','Layered memory: the last 10 turns kept in Valkey, plus durable facts about each user extracted in the background','NeMo Guardrails screen every input and output, and user text is wrapped so override attempts are ignored','Event Processing API: extracts text from uploaded PDFs in background jobs, with live SSE progress, retries and a webhook','Valkey-backed caching, rate limiting, idempotency keys and locks, with restart recovery for jobs left half-done'],
+   links:[{href:GH+'devmate-llm-api',label:'GITHUB: DEVMATE ↗'},{href:GH+'event-processing-fastapi',label:'GITHUB: EVENT API ↗'}],
+   verdict:'BACKENDS BUILT'}},
+ {id:'mcp',kind:'file',x:37,y:57.61,rot:-2,z:27,tag:'EXHIBIT 05',title:'MCP Tool Servers',
+  body:'Two MCP servers that give an LLM safe access to real tools: an inventory and order system, and a Google Calendar assistant.',
+  dossier:{tab:'EXHIBIT 05',title:'MCP Tool Servers',sub:'tools an LLM can use without breaking things',
+   meta:'MO: PYTHON · MCP · FASTAPI · OPENAI · NEMO GUARDRAILS · GOOGLE CALENDAR',
+   facts:['Order Management MCP: six tools to add products, search the catalog, create orders, move them through statuses, restock and report','That server is wrapped in NeMo Guardrails on input and output, and the assistant loop is capped at 4 tool rounds per message','Task Assistant MCP: four tools (tasks and Google Calendar) run in a separate MCP server process over stdio, and the model reads its tool list from the server at request time','Conflict-safe booking: it checks the requested slot first and reports the clash instead of double-booking','A failed tool call goes back to the model as an observation instead of crashing the request'],
+   links:[{href:GH+'order-management-mcp-server',label:'GITHUB: ORDER SYSTEM ↗'},{href:GH+'google-calendar-mcp-assistant',label:'GITHUB: CALENDAR ASSISTANT ↗'}],
+   verdict:'SAFE TOOL ACCESS'}},
+ {id:'devmind',kind:'file',x:68,y:56.48,rot:1,z:26,tag:'EXHIBIT 06',title:'DevMind',
+  body:'6 autonomous agents. GitHub issue in, pull request out. No human in the loop.',
+  secret:{txt:"this one's my favourite.",top:'18%',left:'30%'},
+  dossier:{tab:'EXHIBIT 06',title:'DevMind, Autonomous Code Engineer',sub:'six agents, one clean pull request',
+   meta:'MO: PYTHON · FASTAPI · LANGGRAPH · REACT · CHROMADB · GROQ',
+   facts:['Agent chain: Issue Analyst, Architect, Developer, QA, Code Critic, PR Writer','RAG search over the full codebase with ChromaDB and ONNX MiniLM embeddings','Self-correcting critic loop that rejects weak code and retries, up to 5 iterations','QA agent writes and runs pytest tests in an isolated sandbox before anything ships'],
+   links:[{href:GH+'devmind/blob/main/demo.mp4',label:'DEMO VIDEO ↗'},{href:GH+'devmind',label:'GITHUB ↗'}],
+   verdict:'DEMO ON FILE'}},
+ {id:'chw',kind:'file',x:6,y:64.3,rot:-1.5,z:28,tag:'EXHIBIT 07',title:'Community Health Worker Agent',
+  body:'LLM triage for Lady Health Workers’ field reports. 3 urgency tiers.',
+  dossier:{tab:'EXHIBIT 07',title:'Community Health Worker Field Report Agent',sub:'triage at the speed of inference',
+   meta:'MO: PYTHON · STREAMLIT · GROQ API',
+   facts:['Parses messy, free-text field reports into structured health data','Flags missing critical information and asks targeted follow-up questions','Classifies each case into urgent, follow-up, or routine tiers','Built for supervisors reading dozens of handwritten reports daily'],
+   links:[{href:'https://chw-report-agent.streamlit.app',label:'LIVE DEMO ↗'},{href:GH+'chw-report-agent',label:'GITHUB ↗'}],
+   verdict:'DEPLOYED · LIVE'}},
+ {id:'innsight',kind:'file',x:37,y:65.44,rot:1.5,z:27,tag:'EXHIBIT 08',title:'INNsight',
+  body:'Hotel management desktop suite with a live AI concierge. Sub-2-second replies.',
+  dossier:{tab:'EXHIBIT 08',title:'INNsight, Hotel Management System',sub:'a desktop app that talks back',
+   meta:'MO: JAVAFX 21 · SQLITE · BOTPRESS · NGROK',
+   facts:['Full hotel management: bookings, rooms, guests, all in a JavaFX desktop app','Live AI chatbot wired through Botpress with end-to-end booking dialogue','Sub-2-second chatbot response time','Packaged for distribution with jpackage'],
+   links:[{href:GH+'innsight-hotel-management',label:'GITHUB ↗'}],
+   verdict:'FULLY OPERATIONAL'}},
+ {id:'mario',kind:'file',x:68,y:64.3,rot:-1,z:26,tag:'EXHIBIT 09',title:'Mario · x86 Assembly',
+  body:'Two playable levels, moving enemies and hidden pathways. All in assembly. On purpose.',
+  dossier:{tab:'EXHIBIT 09',title:'Super Mario Bros, in x86 Assembly',sub:'done the hard way, on purpose',
+   meta:'MO: x86 ASSEMBLY · IRVINE32',
+   facts:['2 playable levels with enemy movement and hidden pathways','Bonus effects and file-based level persistence','Hand-coded in x86 assembly, with no game engine'],
+   links:[{href:GH+'super-mario-assembly',label:'GITHUB ↗'}],
+   verdict:'CERTIFIED INSANE'}},
+ {id:'pkrusd',kind:'index',x:37,y:73.27,rot:1,z:24,tag:'EXHIBIT 10',title:'PKR/USD Predictor',
+  body:'50 years of exchange-rate history. Random Forest R² 95.2% vs OLS 69.5%.',
+  dossier:{tab:'EXHIBIT 10',title:'PKR/USD Exchange-Rate Predictor',sub:'the ensemble beat the line by 25 points',
+   meta:'MO: PYTHON · RANDOM FOREST · OLS REGRESSION · REPORTLAB',
+   facts:['Modeled 50 years (1975 to 2024) of PKR/USD rates on 7 macroeconomic variables','Random Forest reached R² 95.2% against the OLS baseline of 69.5%','Generated a full automated analysis report via ReportLab'],
+   verdict:'EVIDENCE ON REQUEST'}},
+
+ /* ---- zone 3: records ---- */
+ {id:'education',kind:'manila',x:6,y:83.47,rot:1,z:34,tag:'EDUCATION RECORDS',title:'Education Records',
+  body:'FAST NUCES, Roots International, Cadet College Hasan Abdal. All records pulled and verified.',
+  secret:{txt:'scholarship kid. earned it.',top:'24%',left:'6%'},
+  dossier:{tab:'EDUCATION RECORDS',title:'Schooling: Verified',sub:'three institutions, one clean paper trail',
+   meta:'SOURCES: FAST NUCES · ROOTS INTERNATIONAL · CADET COLLEGE HASAN ABDAL',
+   facts:['FAST NUCES Islamabad: BS Computer Science, CGPA 3.66 (2024 to 2028)','Roots International: A-Levels on a 90% merit scholarship; basketball team captain (2022 to 2024)','Cadet College Hasan Abdal: matriculation, 2022. Dorm Commander, MUN delegate, article writer for the college magazine'],
+   verdict:'RECORDS VERIFIED'}},
+ {id:'honors',kind:'manila',x:37,y:83.47,rot:-1.5,z:32,tag:'COMMENDATIONS',title:'Commendations',
+  body:'Awards, certifications, and languages on record. All checked.',
+  dossier:{tab:'COMMENDATIONS',title:'Awards &amp; Papers',sub:'the drawer of medals and certificates',
+   meta:'SOURCES: LINKEDIN · AWARDING BODIES',
+   facts:['Duke of Edinburgh Bronze Award','Best Position Papers, Abdalian MUN','90% merit scholarship, Roots International','Round Square international event participant','Certifications: Google Generative AI · Google Data Analytics · Microsoft MS-900 · Data Science Foundations · Game Development with PyGame (GUVI) · Google Fundamentals of Digital Marketing','Languages: English, Urdu, Punjabi, Hindi, German (beginner)'],
+   verdict:'DECORATED'}},
+ {id:'skills',kind:'manila',x:68,y:83.47,rot:-2,z:30,tag:'EVIDENCE BAG',title:'The Toolbox',
+  body:'Recovered instruments. Fingerprints everywhere.',
+  dossier:{tab:'EVIDENCE BAG',title:'Recovered Instruments',sub:'each one shows heavy use',
+   meta:'ANALYSIS COMPLETE · OCT 2026',
+   facts:['Languages: Python · JavaScript · Java · C++ · SQL · x86 Assembly','AI & LLM: OpenAI, Gemini and Groq APIs · LangChain · LangGraph · RAG (corrective, multimodal) · MCP · prompt engineering · tool calling · NeMo Guardrails · multi-agent systems · LLM evaluation','Voice AI & Backend: Deepgram · ElevenLabs · Whisper · edge-tts · Gemini Live API · Twilio · WebSockets · SSE · FastAPI · Flask · REST APIs','Data: PostgreSQL · pgvector · ChromaDB · Valkey · SQLite · SQLAlchemy','Automation & ML: Playwright · UiPath · n8n · OpenCV · EasyOCR · PaddleOCR · RapidOCR · PyTorch · CLIP · model fine-tuning','Tools & Design: Git · GitHub · Docker · Postman · pytest · Streamlit · Google Colab · system design'],
+   verdict:'PRINTS MATCH'}},
+
+ /* ---- tip line ---- */
+ {id:'contact',kind:'tipline',x:38,y:89.85,rot:-1,z:36,
+  secret:{txt:'he replies fast. try it.',top:'6%',left:'4%'},
+  dossier:{tab:'TIP LINE',title:'Call It In',sub:'lines open. reward: one very good engineer.',
+   meta:'RESPONSE TIME: UNDER 1 DAY · ALL TIPS READ PERSONALLY',
+   form:true,
+   facts:['Email: <a href="mailto:shahramshafiqgoraya4363@gmail.com">shahramshafiqgoraya4363@gmail.com</a>','GitHub: <a href="https://github.com/shahramshafiq" target="_blank" rel="noopener">github.com/shahramshafiq</a>','LinkedIn: <a href="https://www.linkedin.com/in/shahramshafiq/" target="_blank" rel="noopener">linkedin.com/in/shahramshafiq</a>'],
+   verdict:'OPEN TO WORK'}}
+];
+const links=[
+ ['suspect','octathorn'],['suspect','pmw'],['suspect','jcoderz',true],['suspect','motive',true],
+ ['suspect','devdens',true],['suspect','resume',true],
+ ['devdens','voice'],['devdens','rag',true],['devdens','labkee',true],
+ ['voice','rag'],['rag','labkee'],['labkee','devmate',true],['devmate','mcp'],
+ ['octathorn','devmind'],['devmind','chw'],['chw','innsight',true],
+ ['mario','pkrusd',true],
+ ['suspect','education',true],['education','honors',true],['honors','skills',true],['skills','contact'],['pkrusd','contact',true]
+];
+
+/* ================= render ================= */
+const els={};
+items.forEach((it,idx)=>{
+  const d=document.createElement('div');
+  d.className='item prehide '+(it.kind==='manila'?'manila':it.kind==='polaroid'?'polaroid':it.kind==='note'?'note':it.kind==='index'?'index':it.kind==='tipline'?'tipline':'');
+  d.style.left=it.x+'%';d.style.top=it.y+'%';
+  d.style.setProperty('--rot',it.rot+'deg');
+  d.style.setProperty('--z',(it.z||22)+'px');
+  d.dataset.id=it.id;d.dataset.idx=idx;
+  if(it.dossier||it.directPdf){d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',(it.directPdf?'Open document: ':'Open case file: ')+(it.title||(it.dossier&&it.dossier.title)))}
+  if(it.kind==='polaroid'){
+    d.innerHTML=`<div class="photo"><div class="pwrap"><img src="img.png" alt="Polaroid photo of Shahram Shafiq" draggable="false"></div></div>
+      <div class="cap hand">${it.cap}</div><span class="stamp">SUBJECT</span>`;
+  }else if(it.kind==='note'){
+    d.innerHTML=it.noteHtml;
+    d.removeAttribute('role');d.removeAttribute('tabindex');
+  }else if(it.kind==='tipline'){
+    d.innerHTML=`<span class="tag">HOTLINE</span><h3>☎ TIP LINE</h3>
+      <p class="phone">KNOW SOMETHING? SAY SOMETHING.</p>
+      <p style="margin-top:6px">leave a message and it lands straight in his inbox.</p>
+      <div class="hint hand">call it in ↗</div>`;
+  }else{
+    d.innerHTML=`<span class="tag">${it.tag}</span>${it.kind==='manila'?`<span class="tab">${it.tag}</span>`:''}
+      <h3>${it.title}</h3><p>${it.body}</p><div class="hint hand">open file ↗</div>`;
+  }
+  if(it.secret){
+    const s=document.createElement('span');
+    s.className='secret';s.textContent=it.secret.txt;
+    s.style.top=it.secret.top;s.style.left=it.secret.left;
+    d.appendChild(s);
+  }
+  board.appendChild(d);
+  els[it.id]=d;
+});
+/* zone labels: absolute on desktop, correct DOM order for mobile flow */
+ZONES.forEach(z=>{
+  const l=document.createElement('div');
+  l.className='zonelabel';l.style.top=z.y+'%';
+  l.innerHTML=z.label;
+  const anchor=els[z.after];
+  if(anchor&&anchor.nextSibling)board.insertBefore(l,anchor.nextSibling);
+  else board.appendChild(l);
+});
+/* position the hidden UV-lamp switch */
+(function decor(){
+  const hy=document.getElementById('hypno');hy.style.left='89%';hy.style.top='1.5%';
+  const ht=document.getElementById('hypnotag');ht.style.left='87.5%';ht.style.top='4.61%';
+})();
+
+/* pin-drop when board first enters view */
+const boardIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    boardIO.disconnect();
+    document.querySelectorAll('.item.prehide').forEach((el,i)=>{
+      if(reduce){el.classList.remove('prehide');return}
+      el.style.animationDelay=(i*0.055)+'s';
+      el.classList.add('dropin');el.classList.remove('prehide');
+    });
+  });
+},{threshold:.04});
+boardIO.observe(board);
+
+/* ================= sagging red strings ================= */
+function center(el){return [el.offsetLeft+el.offsetWidth/2, el.offsetTop+el.offsetHeight/2]}
+function drawStrings(){
+  if(innerWidth<=1080){svg.innerHTML='';return}
+  svg.setAttribute('viewBox',`0 0 ${board.offsetWidth} ${board.offsetHeight}`);
+  let html='';
+  links.forEach(([a,b,dash])=>{
+    const A=els[a],B=els[b];if(!A||!B)return;
+    const [x1,y1]=center(A),[x2,y2]=center(B);
+    const dist=Math.hypot(x2-x1,y2-y1);
+    const sag=Math.min(90,dist*0.10+16);
+    const mx=(x1+x2)/2, my=(y1+y2)/2+sag;
+    html+=`<path d="M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}" class="${dash?'dash':''}" data-a="${a}" data-b="${b}"/>`;
+    html+=`<circle class="knot" cx="${x1}" cy="${y1}" r="3.4"/><circle class="knot" cx="${x2}" cy="${y2}" r="3.4"/>`;
+  });
+  svg.innerHTML=html;
+}
+addEventListener('resize',drawStrings);
+matchMedia('(max-width:1080px)').addEventListener('change',drawStrings);
+addEventListener('load',()=>{drawStrings();setTimeout(drawStrings,400);setTimeout(drawStrings,1500)});
+if('ResizeObserver' in window)new ResizeObserver(()=>drawStrings()).observe(board);
+requestAnimationFrame(drawStrings);
+board.addEventListener('pointerover',e=>{
+  const it=e.target.closest('.item');if(!it)return;
+  svg.querySelectorAll('path').forEach(p=>{
+    if(p.dataset.a===it.dataset.id||p.dataset.b===it.dataset.id)p.classList.add('lit');
+  });
+});
+board.addEventListener('pointerout',e=>{
+  if(e.target.closest('.item'))svg.querySelectorAll('path.lit').forEach(p=>p.classList.remove('lit'));
+});
+
+/* ================= drag / open ================= */
+let drag=null;
+board.addEventListener('pointerdown',e=>{
+  if(innerWidth<=1080)return;
+  if(e.button!==undefined&&e.button!==0)return;
+  const it=e.target.closest('.item');
+  if(!it||e.target.closest('a'))return;
+  drag={el:it,sx:e.clientX,sy:e.clientY,ox:it.offsetLeft,oy:it.offsetTop,moved:false};
+  try{it.setPointerCapture(e.pointerId)}catch(_){/* synthetic events */}
+});
+board.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+  drag.el.style.left=Math.max(0,Math.min(board.offsetWidth-drag.el.offsetWidth,drag.ox+dx))+'px';
+  drag.el.style.top=Math.max(0,Math.min(board.offsetHeight-drag.el.offsetHeight,drag.oy+dy))+'px';
+  drawStrings();
+});
+addEventListener('pointerup',()=>{
+  if(!drag)return;
+  if(!drag.moved)openDossier(drag.el.dataset.id);
+  drag=null;
+});
+addEventListener('pointercancel',()=>{drag=null});
+board.addEventListener('click',e=>{
+  if(innerWidth>1080)return;
+  const it=e.target.closest('.item');
+  if(it&&!e.target.closest('a'))openDossier(it.dataset.id);
+});
+board.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const it=e.target.closest('.item');
+  if(!it)return;
+  e.preventDefault();
+  openDossier(it.dataset.id);
+});
+
+/* ================= flashlight + tilt + chroma ================= */
+const light=document.getElementById('light');
+const frame=document.getElementById('frame');
+addEventListener('pointermove',e=>{
+  const r=board.getBoundingClientRect();
+  light.style.setProperty('--lx',(e.clientX-r.left)+'px');
+  light.style.setProperty('--ly',(e.clientY-r.top)+'px');
+  if(innerWidth>1080&&!reduce&&!drag){
+    const nx=(e.clientX/innerWidth-.5), ny=(e.clientY/innerHeight-.5);
+    frame.style.setProperty('--tx',(nx*2.4).toFixed(2));
+    frame.style.setProperty('--ty',(-ny*1.8).toFixed(2));
+    document.documentElement.style.setProperty('--cx',nx.toFixed(2));
+    document.documentElement.style.setProperty('--cy',ny.toFixed(2));
+  }
+},{passive:true});
+
+/* ================= UV lamp ================= */
+const uvbtn=document.getElementById('uvbtn');
+function setUV(on){
+  document.body.classList.toggle('uv',on);
+  uvbtn.textContent='UV LAMP: '+(on?'ON':'OFF');
+  uvbtn.classList.toggle('on',on);
+  uvbtn.setAttribute('aria-pressed',String(on));
+  document.getElementById('headhint').textContent=on
+    ? 'there. the ink nobody else gets to read.'
+    : 'drag the evidence. open the folders. follow the red string.';
+}
+uvbtn.addEventListener('click',()=>setUV(!document.body.classList.contains('uv')));
+const hypno=document.getElementById('hypno');
+hypno.addEventListener('click',()=>setUV(!document.body.classList.contains('uv')));
+hypno.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setUV(!document.body.classList.contains('uv'))}});
+
+/* ================= dossier ================= */
+const dossier=document.getElementById('dossier');
+const dbody=document.getElementById('dbody');
+let lastOpener=null;
+function openDossier(id){
+  const it=items.find(x=>x.id===id);
+  if(!it)return;
+  if(it.directPdf){lastOpener=els[id];openPdfViewer(it.directPdf,it.title||'DOCUMENT');return}
+  if(!it.dossier)return;
+  lastOpener=els[id];
+  const D=it.dossier;
+  let linksHtml=D.links?`<div class="links">${D.links.map(l=>l.pdf
+    ?`<a href="javascript:void(0)" class="pdf-trigger" data-pdf="${l.href}" data-label="${l.label.replace(/"/g,'&quot;')}">${l.label}</a>`
+    :`<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>`:'';
+  let formHtml='';
+  if(D.form){
+    formHtml=`
+    <form class="tipform" id="tipform" novalidate>
+      <input type="hidden" name="access_key" value="24b3e96a-a8ae-4340-8ef0-5e4af3cea2ab">
+      <input type="hidden" name="subject" value="The Shahram File - New Tip">
+      <input type="hidden" name="from_name" value="The Shahram File">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div><label for="tf-name">YOUR NAME</label><input id="tf-name" name="name" required placeholder="Det. Jane Doe"></div>
+      <div><label for="tf-email">RETURN ADDRESS (EMAIL)</label><input id="tf-email" name="email" type="email" required placeholder="you@agency.gov"></div>
+      <div><label for="tf-msg">THE TIP</label><textarea id="tf-msg" name="message" rows="4" required placeholder="I have a role he'd be perfect for…"></textarea></div>
+      <button type="submit" id="tipsubmit">FILE THE TIP</button>
+      <div class="form-result" id="tipresult" role="status" aria-live="polite"></div>
+    </form>`;
+  }
+  dbody.innerHTML=`<h2>${D.title}</h2><div class="sub hand">${D.sub}</div>
+    <div class="meta">${D.meta}</div>
+    <ul>${D.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+    ${linksHtml}${formHtml}
+    <div><span class="verdict">${D.verdict}</span></div>`;
+  dossier.querySelector('.ftab').textContent=D.tab;
+  dossier.setAttribute('aria-label','Case file: '+D.title);
+  dossier.classList.add('open');
+  document.getElementById('dclose').focus();
+  if(D.form)wireForm();
+}
+function closeDossier(){
+  dossier.classList.remove('open');
+  if(lastOpener&&lastOpener.focus)lastOpener.focus();
+}
+document.getElementById('dclose').addEventListener('click',closeDossier);
+dossier.addEventListener('click',e=>{if(e.target===dossier)closeDossier()});
+dbody.addEventListener('click',e=>{
+  const t=e.target.closest('.pdf-trigger');
+  if(!t)return;
+  e.preventDefault();
+  openPdfViewer(t.dataset.pdf,t.dataset.label);
+});
+
+/* ================= in-page PDF viewer ================= */
+const pdfview=document.getElementById('pdfview');
+const pdfframe=document.getElementById('pdfframe');
+const pdftitle=document.getElementById('pdftitle');
+let pdfReturnFocus=null;
+function openPdfViewer(url,label){
+  pdfReturnFocus=document.activeElement;
+  pdftitle.textContent=label||'DOCUMENT';
+  pdfframe.src=url;
+  pdfview.classList.add('open');
+  document.getElementById('pdfback').focus();
+}
+function closePdfViewer(){
+  pdfview.classList.remove('open');
+  pdfframe.src='';
+  if(pdfReturnFocus&&pdfReturnFocus.focus)pdfReturnFocus.focus();
+}
+document.getElementById('pdfback').addEventListener('click',closePdfViewer);
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(pdfview.classList.contains('open')){closePdfViewer();return}
+  if(dossier.classList.contains('open'))closeDossier();
+});
+
+/* ================= Web3Forms ================= */
+function wireForm(){
+  const form=document.getElementById('tipform');
+  const btn=document.getElementById('tipsubmit');
+  const result=document.getElementById('tipresult');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    btn.disabled=true;btn.textContent='TRANSMITTING…';
+    result.className='form-result';
+    try{
+      const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form)});
+      const json=await res.json();
+      if(json.success){
+        form.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>i.value='');
+        result.className='form-result ok';
+        result.innerHTML='<span class="received">TIP RECEIVED</span><br><br>filed and forwarded. he’ll be in touch.';
+        btn.textContent='FILE ANOTHER';
+      }else{throw new Error(json.message||'submit failed')}
+    }catch(err){
+      result.className='form-result err';
+      result.innerHTML='line’s dead. email him directly: <a href="mailto:shahramshafiqgoraya4363@gmail.com">shahramshafiqgoraya4363@gmail.com</a>';
+      btn.textContent='FILE THE TIP';
+    }finally{btn.disabled=false}
+  });
+}
+
+/* ================================================================
+   SCROLL-SCRUBBED DOOR (the PMW-style entrance, crime edition)
+================================================================ */
+const intro=document.getElementById('intro');
+const doorway=document.getElementById('doorway');
+const doorL=document.getElementById('doorL');
+const doorR=document.getElementById('doorR');
+const tapeA=document.getElementById('tapeA');
+const tapeB=document.getElementById('tapeB');
+const introCopy=document.getElementById('introCopy');
+const scrollCue=document.getElementById('scrollCue');
+const glimpse=document.getElementById('glimpse');
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const easeIn=t=>t*t;
+function scrubDoor(){
+  if(reduce)return;
+  const h=intro.offsetHeight-innerHeight;
+  const p=clamp01((scrollY-intro.offsetTop)/(h||1));
+  /* phase 1: tapes tear away (0 - .28) */
+  const t=clamp01(p/.28);
+  tapeA.style.transform=`rotate(-7deg) translateX(${-easeIn(t)*120}vw)`;
+  tapeB.style.transform=`rotate(6deg) translateX(${easeIn(t)*120}vw)`;
+  /* phase 2: doors swing (0.18 - 0.62) */
+  const d=clamp01((p-.18)/.44);
+  doorL.style.transform=`rotateY(${-d*104}deg)`;
+  doorR.style.transform=`rotateY(${d*104}deg)`;
+  /* phase 3: camera pushes through (0.42 - 1) */
+  const z=clamp01((p-.42)/.58);
+  doorway.style.transform=`scale(${1+easeIn(z)*7}) translateY(${easeIn(z)*4}%)`;
+  glimpse.style.opacity=(0.15+z*0.85).toFixed(2);
+  glimpse.style.filter=`blur(${(3-(z*3)).toFixed(1)}px)`;
+  /* copy + cue fade */
+  introCopy.style.opacity=String(clamp01(1-p*3.2));
+  scrollCue.style.opacity=String(clamp01(1-p*4));
+  /* crossfade into the case file, which is pulled up under the last viewport */
+  const stick=document.querySelector('.stick');
+  const fade=p<=.9?1:clamp01((1-p)/.1);
+  stick.style.opacity=String(fade);
+  stick.style.pointerEvents=fade<.15?'none':'auto';
+}
+/* ---------- outro: lamp, bars, dust, stamp, shockwave, verdict, sign-off ---------- */
+const outro=document.getElementById('outro');
+const ostick=document.getElementById('ostick');
+const bars=document.getElementById('bars');
+const dust=document.getElementById('dust');
+const shock=document.getElementById('shock');
+const splat=document.getElementById('splat');
+const stamp2=document.getElementById('stamp2');
+const vtext=document.getElementById('vtext');
+const vline=document.getElementById('vline');
+const osign=document.getElementById('osign');
+const easeOutC=t=>1-Math.pow(1-t,3);
+const easeOutBack=t=>{const c=1.70158;return 1+ (c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const VERDICT="VERDICT: HIRE HIM.";
+/* one-time scatter geometry for dust + splatter */
+(function(){
+  for(let i=0;i<12;i++){
+    const d=document.createElement('i');
+    const s=20+Math.random()*54;
+    d.style.width=d.style.height=s+'px';
+    d.style.left=(4+Math.random()*92)+'%';
+    d.style.bottom=(-s/2)+'px';
+    dust.appendChild(d);
+  }
+  for(let i=0;i<14;i++){
+    const sp=document.createElement('i');
+    const s=3+Math.random()*9;
+    const ang=Math.random()*Math.PI*2, r=90+Math.random()*150;
+    sp.style.width=sp.style.height=s+'px';
+    sp.style.left=(Math.cos(ang)*r)+'px';
+    sp.style.top=(Math.sin(ang)*r*0.55)+'px';
+    splat.appendChild(sp);
+  }
+})();
+let barsLanded=false, stampLanded=false;
+function shakeNow(){
+  ostick.classList.remove('shake');
+  void ostick.offsetWidth; /* restart the keyframe */
+  ostick.classList.add('shake');
+}
+function scrubOutro(){
+  if(reduce)return;
+  const h=outro.offsetHeight-innerHeight;
+  const p=clamp01((scrollY-outro.offsetTop)/(h||1));
+  /* phase 1: bars slam with overshoot (0 - .3) */
+  const b=clamp01(p/.3);
+  bars.style.transform=`translateY(${(-103+easeOutBack(b)*103).toFixed(2)}%)`;
+  if(b>=1&&!barsLanded){barsLanded=true;shakeNow()}
+  if(b<0.9)barsLanded=false;
+  /* dust puff around the landing moment (bell curve at p=.32) */
+  const du=clamp01(1-Math.abs((p-.33)/.09));
+  dust.style.opacity=(du*.85).toFixed(2);
+  dust.style.transform=`translateY(${(-du*46).toFixed(1)}px)`;
+  /* phase 2: stamp slams (.4 - .58) */
+  const s=clamp01((p-.4)/.18);
+  stamp2.style.opacity=String(Math.min(1,s*1.4));
+  stamp2.style.transform=`translate(-50%,-50%) rotate(${(-12*easeOutC(s)).toFixed(1)}deg) scale(${(6-5*easeOutC(s)).toFixed(2)})`;
+  if(s>=1&&!stampLanded){stampLanded=true;shakeNow()}
+  if(s<0.9)stampLanded=false;
+  /* shockwave + ink splatter right after impact (.56 - .72) */
+  const w=clamp01((p-.56)/.16);
+  shock.style.opacity=((1-w)*.7*(w>0?1:0)).toFixed(2);
+  shock.style.transform=`translate(-50%,-50%) scale(${(0.4+w*1.3).toFixed(2)})`;
+  splat.style.opacity=String(clamp01((p-.55)/.06));
+  /* phase 3: the verdict types itself (.62 - .8) */
+  const tv=clamp01((p-.62)/.18);
+  vtext.textContent=VERDICT.slice(0,Math.round(tv*VERDICT.length));
+  vline.style.opacity=tv>0?'1':'0';
+  /* phase 4: sign-off rises (.8 - 1) */
+  const t2=clamp01((p-.8)/.2);
+  osign.style.opacity=String(t2);
+  osign.style.transform=`translateY(${(30-30*t2).toFixed(1)}px)`;
+}
+if(reduce){vtext.textContent=VERDICT;splat.style.opacity='1'}
+document.getElementById('reopen').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+document.getElementById('lasttip').addEventListener('click',()=>openDossier('contact'));
+
+/* tab-blur easter egg */
+document.addEventListener('visibilitychange',()=>{
+  document.title=document.hidden?'COLD CASE: the board misses you':'The Shahram File';
+});
+
+function onScroll(){scrubDoor();scrubOutro()}
+addEventListener('scroll',onScroll,{passive:true});
+scrubDoor();scrubOutro();
+document.getElementById('skipintro').addEventListener('click',()=>{
+  document.getElementById('casefile').scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+if(reduce){
+  /* no scrub: park the intro fully open, single screen */
+  tapeA.style.display='none';tapeB.style.display='none';
+  doorL.style.transform='rotateY(-104deg)';doorR.style.transform='rotateY(104deg)';
+  glimpse.style.opacity='1';glimpse.style.filter='none';
+}
+/* dust motes */
+if(!reduce){
+  const stick=document.querySelector('.stick');
+  for(let i=0;i<14;i++){
+    const m=document.createElement('span');
+    m.className='mote';
+    const s=1+Math.random()*2.6;
+    m.style.width=m.style.height=s+'px';
+    m.style.left=(30+Math.random()*40)+'%';
+    m.style.top=(20+Math.random()*60)+'%';
+    m.style.animationDuration=(7+Math.random()*9)+'s';
+    m.style.animationDelay=(-Math.random()*9)+'s';
+    m.style.opacity=(0.2+Math.random()*0.4).toFixed(2);
+    stick.appendChild(m);
+  }
+}
+</script>
+</body>
+</html>
